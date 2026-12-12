@@ -39,10 +39,14 @@ The blog listing page (`/blog/`) includes multi-select dropdown filters for topi
 ```
 .
 ├── _config.yml          # Jekyll configuration
+├── _data/
+│   └── playlists.json   # Synced YouTube playlists & videos
 ├── _layouts/
-│   ├── default.html     # Base layout for blog pages
+│   ├── default.html     # Base layout for blog & tutorial pages
 │   └── post.html        # Individual blog post layout
 ├── _posts/              # Blog posts (Markdown)
+├── scripts/
+│   └── sync_youtube.py  # Sync YouTube playlists without API keys
 ├── assets/
 │   ├── favicon.svg
 │   ├── photo.jpeg
@@ -51,6 +55,7 @@ The blog listing page (`/blog/`) includes multi-select dropdown filters for topi
 │   └── deploy.yml       # GitHub Pages deployment workflow
 ├── index.html           # Main portfolio page
 ├── blog.html            # Blog listing page
+├── tutorials.html       # Dedicated YouTube tutorials playlist page
 ├── styles.css           # All styles
 ├── script.js            # Portfolio page JS
 ├── Gemfile              # Ruby dependencies
@@ -65,6 +70,9 @@ bundle install
 
 # Serve locally
 bundle exec jekyll serve
+
+# Refresh YouTube tutorial playlists (no API key required)
+python3 scripts/sync_youtube.py
 ```
 
 The site will be available at `http://localhost:4000`.

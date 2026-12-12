@@ -25,3 +25,4 @@ exclude:
   - docker-compose.yml
   - Dockerfile.dev
   - development.md
+  - scripts

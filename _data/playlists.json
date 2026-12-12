@@ -1,0 +1,57 @@
+{
+  "channelHandle": "@nageshdhope",
+  "channelId": "UCzlWZ1mg6OKT3UTubqO35aw",
+  "channelUrl": "https://www.youtube.com/@nageshdhope",
+  "syncedAt": "2026-12-12T13:52:25Z",
+  "playlists": [
+    {
+      "id": "PL3Z8x0NPyKk974dRPWfDHnL43Z1oTYr-0",
+      "title": "Kubernetes",
+      "videoCountText": "2 videos",
+      "thumbnail": "https://i.ytimg.com/vi/Vf6lziDGzLg/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLD6kEQxOv5rN3qq9FvLGJpcblfRYA",
+      "url": "https://www.youtube.com/playlist?list=PL3Z8x0NPyKk974dRPWfDHnL43Z1oTYr-0",
+      "description": "",
+      "videoCount": 2,
+      "videos": [
+        {
+          "id": "Vf6lziDGzLg",
+          "title": "Introduction to Kubernetes",
+          "duration": "2:05:43",
+          "publishedText": "5y ago",
+          "thumbnail": "https://i.ytimg.com/vi/Vf6lziDGzLg/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDZIvthqxNkFGwSceDUfMIgIXmFlw",
+          "url": "https://www.youtube.com/watch?v=Vf6lziDGzLg&list=PL3Z8x0NPyKk974dRPWfDHnL43Z1oTYr-0",
+          "index": 1
+        },
+        {
+          "id": "mY6YZZvPPF8",
+          "title": "Setup Django development environment using kustomize and skaffold on kubernetes",
+          "duration": "1:42:29",
+          "publishedText": "4y ago",
+          "thumbnail": "https://i.ytimg.com/vi/mY6YZZvPPF8/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBjermI7Sz5iaE_GQSbxO99YdIuOQ",
+          "url": "https://www.youtube.com/watch?v=mY6YZZvPPF8&list=PL3Z8x0NPyKk974dRPWfDHnL43Z1oTYr-0",
+          "index": 2
+        }
+      ]
+    },
+    {
+      "id": "PLC8j4wyM8zKk",
+      "title": "AI",
+      "videoCountText": "1 video",
+      "thumbnail": "https://i.ytimg.com/vi/Dda57OzWjFM/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLAaUfqKENUjsB6XOXUihUJ2yqFmig",
+      "url": "https://www.youtube.com/playlist?list=PLC8j4wyM8zKk",
+      "description": "",
+      "videoCount": 1,
+      "videos": [
+        {
+          "id": "Dda57OzWjFM",
+          "title": "Introduction to RAG with Ollama and PGVector",
+          "duration": "1:20:41",
+          "publishedText": "9mo ago",
+          "thumbnail": "https://i.ytimg.com/vi/Dda57OzWjFM/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBwTSlbDaPvG3WvBWQvv7tigRXTBg",
+          "url": "https://www.youtube.com/watch?v=Dda57OzWjFM&list=PLC8j4wyM8zKk",
+          "index": 1
+        }
+      ]
+    }
+  ]
+}
