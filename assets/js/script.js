@@ -63,78 +63,129 @@ if (paletteToggle && paletteMenu) {
     });
 }
 
-// Mobile Navigation Toggle
+// Mobile Navigation Toggle & Portfolio Dropdown
 const navToggle = document.getElementById('navToggle');
 const navMenu = document.getElementById('navMenu');
+const portfolioDropdown = document.getElementById('portfolioDropdown');
+const portfolioToggle = document.getElementById('portfolioToggle');
+
+function closePortfolioDropdown() {
+    if (!portfolioDropdown || !portfolioToggle) return;
+    portfolioDropdown.classList.remove('open');
+    portfolioToggle.setAttribute('aria-expanded', 'false');
+}
+
+function closeMobileNav() {
+    if (!navMenu || !navToggle) return;
+    navMenu.classList.remove('open');
+    navToggle.classList.remove('active');
+    navToggle.setAttribute('aria-expanded', 'false');
+}
+
+if (portfolioDropdown && portfolioToggle) {
+    portfolioToggle.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const isOpen = portfolioDropdown.classList.toggle('open');
+        portfolioToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    portfolioDropdown.querySelectorAll('.nav-dropdown-item').forEach(item => {
+        item.addEventListener('click', () => {
+            closePortfolioDropdown();
+            closeMobileNav();
+        });
+    });
+}
 
 if (navToggle && navMenu) {
     navToggle.addEventListener('click', (e) => {
         e.stopPropagation();
-        navMenu.classList.toggle('open');
-        navToggle.classList.toggle('active');
+        const isOpen = navMenu.classList.toggle('open');
+        navToggle.classList.toggle('active', isOpen);
+        navToggle.setAttribute('aria-expanded', String(isOpen));
     });
 
     // Close mobile menu on link click
     navMenu.querySelectorAll('.nav-link').forEach(link => {
         link.addEventListener('click', () => {
-            navMenu.classList.remove('open');
-            navToggle.classList.remove('active');
+            closeMobileNav();
+            closePortfolioDropdown();
         });
     });
 
-    // Close mobile menu on click outside
+    // Close menus on click outside
     document.addEventListener('click', (e) => {
         if (navMenu.classList.contains('open') && !navMenu.contains(e.target) && !navToggle.contains(e.target)) {
-            navMenu.classList.remove('open');
-            navToggle.classList.remove('active');
+            closeMobileNav();
+        }
+        if (portfolioDropdown && portfolioDropdown.classList.contains('open') && !portfolioDropdown.contains(e.target)) {
+            closePortfolioDropdown();
         }
     });
 
-    // Close mobile menu on Escape key
+    // Close menus on Escape key
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && navMenu.classList.contains('open')) {
-            navMenu.classList.remove('open');
-            navToggle.classList.remove('active');
+        if (e.key === 'Escape') {
+            if (portfolioDropdown && portfolioDropdown.classList.contains('open')) {
+                closePortfolioDropdown();
+            }
+            if (navMenu.classList.contains('open')) {
+                closeMobileNav();
+            }
         }
     });
 }
 
 // Navbar scroll effect
 const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 10);
-});
+if (navbar) {
+    window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 10);
+    });
+}
 
-// Active nav link on scroll
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-link');
+// Active nav link on scroll (landing page only)
+const isHomePage = Boolean(document.querySelector('section.hero#hero'));
+const sections = isHomePage ? document.querySelectorAll('section[id]') : [];
+const sectionLinks = document.querySelectorAll('.nav-menu a[href*="#"]');
+
+function matchesSectionHref(link, id) {
+    const href = link.getAttribute('href') || '';
+    const hashIdx = href.indexOf('#');
+    return hashIdx !== -1 && href.slice(hashIdx + 1) === id;
+}
 
 function setActiveLink() {
+    if (!sections.length) return;
     const scrollY = window.scrollY + 100;
     const atBottom = (window.innerHeight + window.scrollY) >= (document.body.offsetHeight - 50);
 
     if (atBottom) {
-        const lastSection = sections[sections.length - 1];
-        const lastId = lastSection.getAttribute('id');
-        navLinks.forEach(link => {
-            link.classList.toggle('active', link.getAttribute('href') === `#${lastId}`);
+        const lastId = sections[sections.length - 1].getAttribute('id');
+        sectionLinks.forEach(link => {
+            link.classList.toggle('active', matchesSectionHref(link, lastId));
         });
         return;
     }
 
+    let activeId = '';
     sections.forEach(section => {
         const top = section.offsetTop - 100;
         const bottom = top + section.offsetHeight;
-        const id = section.getAttribute('id');
         if (scrollY >= top && scrollY < bottom) {
-            navLinks.forEach(link => {
-                link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
-            });
+            activeId = section.getAttribute('id');
         }
+    });
+
+    sectionLinks.forEach(link => {
+        link.classList.toggle('active', Boolean(activeId) && matchesSectionHref(link, activeId));
     });
 }
 
-window.addEventListener('scroll', setActiveLink);
+if (sections.length > 0) {
+    window.addEventListener('scroll', setActiveLink);
+}
 
 // Fade-in animation on scroll
 const observerOptions = {
@@ -151,7 +202,7 @@ const observer = new IntersectionObserver((entries) => {
 }, observerOptions);
 
 // Add fade-in class to animatable elements
-document.querySelectorAll('.timeline-item, .project-card, .skill-category, .edu-card, .cert-card, .blog-card, .contact-card, .about-content, .about-stats .stat').forEach(el => {
+document.querySelectorAll('.timeline-item, .project-card, .skill-category, .edu-card, .cert-card, #blogs .blog-card, .contact-card, .about-content, .about-stats .stat').forEach(el => {
     el.classList.add('fade-in');
     observer.observe(el);
 });

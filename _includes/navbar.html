@@ -1,0 +1,103 @@
+<!-- Unified Floating Pill Navigation -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="{{ '/' | relative_url }}" class="nav-logo" aria-label="Nagesh Dhope Home">
+            <img src="{{ '/assets/photo.jpeg' | relative_url }}" alt="Nagesh Dhope">
+        </a>
+        <ul class="nav-menu" id="navMenu">
+            <li class="nav-item nav-dropdown" id="portfolioDropdown">
+                <div class="nav-dropdown-trigger">
+                    <a href="{{ '/' | relative_url }}" class="nav-link{% if page.url == '/' or page.url == '/index.html' %} active{% endif %}">Portfolio</a>
+                    <button type="button" class="nav-dropdown-caret" id="portfolioToggle" aria-label="Toggle Portfolio sections" aria-expanded="false">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                </div>
+                <ul class="nav-dropdown-menu" id="portfolioMenu" role="menu">
+                    <li role="none"><a href="{{ '/#about' | relative_url }}" class="nav-dropdown-item" role="menuitem">About</a></li>
+                    <li role="none"><a href="{{ '/#skills' | relative_url }}" class="nav-dropdown-item" role="menuitem">Skills</a></li>
+                    <li role="none"><a href="{{ '/#experience' | relative_url }}" class="nav-dropdown-item" role="menuitem">Experience</a></li>
+                    <li role="none"><a href="{{ '/#projects' | relative_url }}" class="nav-dropdown-item" role="menuitem">Projects</a></li>
+                    <li role="none"><a href="{{ '/#education' | relative_url }}" class="nav-dropdown-item" role="menuitem">Education</a></li>
+                    <li role="none"><a href="{{ '/#blogs' | relative_url }}" class="nav-dropdown-item" role="menuitem">Blogs</a></li>
+                    <li role="none"><a href="{{ '/#contact' | relative_url }}" class="nav-dropdown-item" role="menuitem">Contact</a></li>
+                </ul>
+            </li>
+            <li><a href="{{ '/blog/' | relative_url }}" class="nav-link{% if page.url contains '/blog' %} active{% endif %}">Blogs</a></li>
+            <li><a href="{{ '/tutorials/' | relative_url }}" class="nav-link{% if page.url contains '/tutorials' %} active{% endif %}">Tutorials</a></li>
+        </ul>
+        <div class="nav-actions">
+            <div class="palette-dropdown" id="paletteDropdown">
+                <button class="palette-toggle" id="paletteToggle" aria-label="Change color palette" aria-expanded="false" title="Change color palette">
+                    <svg class="icon-palette" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+                        <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+                        <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+                        <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+                        <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+                    </svg>
+                </button>
+                <div class="palette-menu" id="paletteMenu" role="menu">
+                    <div class="palette-menu-header">Color Palette</div>
+                    <button class="palette-option active" data-palette-val="indigo" role="menuitem">
+                        <span class="palette-swatch swatch-indigo"></span>
+                        <span class="palette-name">Indigo Aurora</span>
+                        <svg class="palette-check" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </button>
+                    <button class="palette-option" data-palette-val="emerald" role="menuitem">
+                        <span class="palette-swatch swatch-emerald"></span>
+                        <span class="palette-name">Terminal Emerald</span>
+                        <svg class="palette-check" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </button>
+                    <button class="palette-option" data-palette-val="oceanic" role="menuitem">
+                        <span class="palette-swatch swatch-oceanic"></span>
+                        <span class="palette-name">Deep Oceanic</span>
+                        <svg class="palette-check" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </button>
+                    <button class="palette-option" data-palette-val="amber" role="menuitem">
+                        <span class="palette-swatch swatch-amber"></span>
+                        <span class="palette-name">Warm Editorial</span>
+                        <svg class="palette-check" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </button>
+                    <button class="palette-option" data-palette-val="violet" role="menuitem">
+                        <span class="palette-swatch swatch-violet"></span>
+                        <span class="palette-name">Cyber Violet</span>
+                        <svg class="palette-check" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </button>
+                    <button class="palette-option" data-palette-val="zinc" role="menuitem">
+                        <span class="palette-swatch swatch-zinc"></span>
+                        <span class="palette-name">Monochrome Zinc</span>
+                        <svg class="palette-check" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </button>
+                    <button class="palette-option" data-palette-val="nordic" role="menuitem">
+                        <span class="palette-swatch swatch-nordic"></span>
+                        <span class="palette-name">Nordic Frost</span>
+                        <svg class="palette-check" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </button>
+                </div>
+            </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5" />
+                    <line x1="12" y1="1" x2="12" y2="3" />
+                    <line x1="12" y1="21" x2="12" y2="23" />
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                    <line x1="1" y1="12" x2="3" y2="12" />
+                    <line x1="21" y1="12" x2="23" y2="12" />
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                </svg>
+                <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+            </button>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </div>
+</nav>

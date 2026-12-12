@@ -1,163 +1,12 @@
 ---
-layout: null
+layout: default
+permalink: /
+full_title: "Nagesh Dhope | Software Engineer"
+description: "Portfolio of Nagesh Dhope - Staff SDE with 10+ years of experience in Golang, Kubernetes, Cloud Native, and distributed systems."
+og_description: "Portfolio of Nagesh Dhope - Software Engineer with 10+ years of experience in Golang, Kubernetes, Cloud Native, and distributed systems."
+main_class: portfolio-main
+show_reading_progress: false
 ---
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nagesh Dhope | Software Engineer</title>
-    <meta name="description"
-        content="Portfolio of Nagesh Dhope - Staff SDE with 10+ years of experience in Golang, Kubernetes, Cloud Native, and distributed systems.">
-    <meta name="author" content="Nagesh Dhope">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://nageshdhope.me/">
-    <!-- Open Graph -->
-    <meta property="og:title" content="Nagesh Dhope | Software Engineer">
-    <meta property="og:description"
-        content="Portfolio of Nagesh Dhope - Software Engineer with 10+ years of experience in Golang, Kubernetes, Cloud Native, and distributed systems.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://nageshdhope.me/">
-    <meta property="og:image" content="https://nageshdhope.me/assets/photo.jpeg">
-    <meta property="og:site_name" content="Nagesh Dhope">
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Nagesh Dhope | Software Engineer">
-    <meta name="twitter:description"
-        content="Portfolio of Nagesh Dhope - Software Engineer with 10+ years of experience in Golang, Kubernetes, Cloud Native, and distributed systems.">
-    <meta name="twitter:image" content="https://nageshdhope.me/assets/photo.jpeg">
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-    <link rel="alternate" type="application/rss+xml" title="Nagesh Dhope's Blog" href="https://nageshdhope.me/feed.xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=2.4">
-    <script>
-        (function() {
-            var theme = localStorage.getItem('theme') || 'light';
-            var palette = localStorage.getItem('palette') || 'indigo';
-            document.documentElement.setAttribute('data-theme', theme);
-            document.documentElement.setAttribute('data-palette', palette);
-        })();
-    </script>
-    <!-- Structured Data -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "Nagesh Dhope",
-        "url": "https://nageshdhope.me",
-        "description": "Portfolio of Nagesh Dhope - Staff SDE with 10+ years of experience in Golang, Kubernetes, Cloud Native, and distributed systems."
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Nagesh Dhope",
-        "url": "https://nageshdhope.me",
-        "jobTitle": "Software Engineer",
-        "image": "https://nageshdhope.me/assets/photo.jpeg",
-        "sameAs": [
-            "https://github.com/dhope-nagesh",
-            "https://www.linkedin.com/in/nagesh-dhope-8b400513b"
-        ],
-        "knowsAbout": ["Golang", "Kubernetes", "Cloud Native", "Distributed Systems", "Microservices", "PostgreSQL", "Python", "AI"]
-    }
-    </script>
-</head>
-
-<body>
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <a href="#hero" class="nav-logo"><img src="assets/photo.jpeg" alt="Nagesh Dhope"></a>
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#experience" class="nav-link">Experience</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#education" class="nav-link">Education</a></li>
-                <li><a href="#blogs" class="nav-link">Blogs</a></li>
-                <li><a href="tutorials/" class="nav-link">Tutorials</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
-            <div class="nav-actions">
-                <div class="palette-dropdown" id="paletteDropdown">
-                    <button class="palette-toggle" id="paletteToggle" aria-label="Change color palette" aria-expanded="false" title="Change color palette">
-                        <svg class="icon-palette" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
-                            <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
-                            <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
-                            <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
-                            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
-                        </svg>
-                    </button>
-                    <div class="palette-menu" id="paletteMenu" role="menu">
-                        <div class="palette-menu-header">Color Palette</div>
-                        <button class="palette-option active" data-palette-val="indigo" role="menuitem">
-                            <span class="palette-swatch swatch-indigo"></span>
-                            <span class="palette-name">Indigo Aurora</span>
-                            <svg class="palette-check" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                        </button>
-                        <button class="palette-option" data-palette-val="emerald" role="menuitem">
-                            <span class="palette-swatch swatch-emerald"></span>
-                            <span class="palette-name">Terminal Emerald</span>
-                            <svg class="palette-check" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                        </button>
-                        <button class="palette-option" data-palette-val="oceanic" role="menuitem">
-                            <span class="palette-swatch swatch-oceanic"></span>
-                            <span class="palette-name">Deep Oceanic</span>
-                            <svg class="palette-check" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                        </button>
-                        <button class="palette-option" data-palette-val="amber" role="menuitem">
-                            <span class="palette-swatch swatch-amber"></span>
-                            <span class="palette-name">Warm Editorial</span>
-                            <svg class="palette-check" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                        </button>
-                        <button class="palette-option" data-palette-val="violet" role="menuitem">
-                            <span class="palette-swatch swatch-violet"></span>
-                            <span class="palette-name">Cyber Violet</span>
-                            <svg class="palette-check" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                        </button>
-                        <button class="palette-option" data-palette-val="zinc" role="menuitem">
-                            <span class="palette-swatch swatch-zinc"></span>
-                            <span class="palette-name">Monochrome Zinc</span>
-                            <svg class="palette-check" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                        </button>
-                        <button class="palette-option" data-palette-val="nordic" role="menuitem">
-                            <span class="palette-swatch swatch-nordic"></span>
-                            <span class="palette-name">Nordic Frost</span>
-                            <svg class="palette-check" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                        </button>
-                    </div>
-                </div>
-                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-                    <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="5" />
-                        <line x1="12" y1="1" x2="12" y2="3" />
-                        <line x1="12" y1="21" x2="12" y2="23" />
-                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-                        <line x1="1" y1="12" x2="3" y2="12" />
-                        <line x1="21" y1="12" x2="23" y2="12" />
-                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-                    </svg>
-                    <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                    </svg>
-                </button>
-                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-            </div>
-        </div>
-    </nav>
 
     <!-- Hero Section -->
     <section class="hero" id="hero">
@@ -681,169 +530,22 @@ layout: null
         <div class="container">
             <h2 class="section-title">Blogs</h2>
             <div class="blogs-grid">
+                {% for post in site.posts %}
                 <article class="blog-card">
                     <div class="blog-meta">
-                        <span class="blog-date">May 2026</span>
-                        <span class="blog-tag">PostgreSQL</span>
-                        <span class="blog-tag">AI</span>
-                        <span class="blog-tag">MCP</span>
-                        <span class="blog-tag">Performance</span>
+                        <span class="blog-date">{{ post.date | date: "%b %Y" }}</span>
+                        {% for tag in post.tags %}
+                        <span class="blog-tag">{{ tag }}</span>
+                        {% endfor %}
                     </div>
-                    <h3><a href="/blog/mcp-for-postgresql-pg-airman/">MCP for PostgreSQL: AI-Powered Database Management
-                            with pg-airman-mcp</a></h3>
-                    <p>How to connect AI assistants directly to PostgreSQL using pg-airman-mcp — a Model Context
-                        Protocol server that exposes 22 tools for schema exploration, query optimization, index tuning,
-                        and database health monitoring.</p>
+                    <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+                    <p>{{ post.excerpt | strip_html | truncatewords: 30 }}</p>
                     <div class="blog-footer">
-                        <span class="blog-read-time">16 min read</span>
-                        <a href="/blog/mcp-for-postgresql-pg-airman/" class="blog-read-more">Read More &rarr;</a>
+                        <span class="blog-read-time">{{ post.read_time | default: "5" }} min read</span>
+                        <a href="{{ post.url | relative_url }}" class="blog-read-more">Read More &rarr;</a>
                     </div>
                 </article>
-                <article class="blog-card">
-                    <div class="blog-meta">
-                        <span class="blog-date">Apr 2026</span>
-                        <span class="blog-tag">Microservices</span>
-                        <span class="blog-tag">Go</span>
-                        <span class="blog-tag">Design Pattern</span>
-                    </div>
-                    <h3><a href="/blog/idempotency-design-pattern-in-distributed-systems/">Idempotency Design Pattern:
-                            Building Reliable Distributed Systems</a></h3>
-                    <p>A deep dive into idempotency — why it matters, how to implement it correctly, and real-world
-                        examples from notification systems and banking applications.</p>
-                    <div class="blog-footer">
-                        <span class="blog-read-time">15 min read</span>
-                        <a href="/blog/idempotency-design-pattern-in-distributed-systems/" class="blog-read-more">Read
-                            More &rarr;</a>
-                    </div>
-                </article>
-                <article class="blog-card">
-                    <div class="blog-meta">
-                        <span class="blog-date">Apr 2026</span>
-                        <span class="blog-tag">AI</span>
-                        <span class="blog-tag">Python</span>
-                        <span class="blog-tag">Graph DB</span>
-                        <span class="blog-tag">Performance</span>
-                    </div>
-                    <h3><a href="/blog/graph-rag-without-embeddings-using-graph-databases/">RAG Without Embeddings:
-                            Using Graph Databases for Better Retrieval</a></h3>
-                    <p>Why embedding-based RAG fails on multi-hop and relationship-heavy questions, and how graph
-                        database retrieval can deliver more grounded, explainable answers.</p>
-                    <div class="blog-footer">
-                        <span class="blog-read-time">13 min read</span>
-                        <a href="/blog/graph-rag-without-embeddings-using-graph-databases/" class="blog-read-more">Read
-                            More &rarr;</a>
-                    </div>
-                </article>
-                <article class="blog-card">
-                    <div class="blog-meta">
-                        <span class="blog-date">Mar 2026</span>
-                        <span class="blog-tag">AI</span>
-                        <span class="blog-tag">Python</span>
-                        <span class="blog-tag">MCP</span>
-                    </div>
-                    <h3><a href="/blog/building-mcp-server-for-todo-app-with-fastapi-and-langchain/">Building an MCP
-                            Server for a Todo App with FastAPI and LangChain</a></h3>
-                    <p>How to build a Model Context Protocol (MCP) server using FastAPI for a todo application —
-                        complete with a notification system and a LangChain agent that manages tasks through natural
-                        language.</p>
-                    <div class="blog-footer">
-                        <span class="blog-read-time">14 min read</span>
-                        <a href="/blog/building-mcp-server-for-todo-app-with-fastapi-and-langchain/"
-                            class="blog-read-more">Read More &rarr;</a>
-                    </div>
-                </article>
-                <article class="blog-card">
-                    <div class="blog-meta">
-                        <span class="blog-date">Mar 2026</span>
-                        <span class="blog-tag">AI</span>
-                        <span class="blog-tag">LangFlow</span>
-                    </div>
-                    <h3><a href="/blog/building-rag-pipelines-visually-with-langflow/">Building RAG Pipelines Visually
-                            with LangFlow</a></h3>
-                    <p>A hands-on guide to building Retrieval-Augmented Generation pipelines using LangFlow's visual
-                        interface — from document ingestion to conversational Q&A, without writing boilerplate code.</p>
-                    <div class="blog-footer">
-                        <span class="blog-read-time">10 min read</span>
-                        <a href="/blog/building-rag-pipelines-visually-with-langflow/" class="blog-read-more">Read More
-                            &rarr;</a>
-                    </div>
-                </article>
-                <article class="blog-card">
-                    <div class="blog-meta">
-                        <span class="blog-date">Feb 2026</span>
-                        <span class="blog-tag">PostgreSQL</span>
-                        <span class="blog-tag">Performance</span>
-                    </div>
-                    <h3><a href="/blog/postgresql-explain-analyze-guide/">PostgreSQL EXPLAIN and ANALYZE: A Practical
-                            Guide to Query Plans</a></h3>
-                    <p>A deep dive into PostgreSQL's EXPLAIN and ANALYZE commands — learn to read query plans,
-                        understand node types, spot performance bottlenecks, and optimize slow queries with real-world
-                        examples.</p>
-                    <div class="blog-footer">
-                        <span class="blog-read-time">14 min read</span>
-                        <a href="/blog/postgresql-explain-analyze-guide/" class="blog-read-more">Read More &rarr;</a>
-                    </div>
-                </article>
-                <article class="blog-card">
-                    <div class="blog-meta">
-                        <span class="blog-date">Mar 2026</span>
-                        <span class="blog-tag">Go</span>
-                        <span class="blog-tag">Observability</span>
-                    </div>
-                    <h3><a href="/blog/prometheus-metrics-for-grpc-services/">How to Add Prometheus Metrics for gRPC
-                            Services</a></h3>
-                    <p>A step-by-step guide to instrumenting your gRPC services with Prometheus metrics using Go
-                        interceptors — covering latency histograms, request counters, and Grafana dashboards.</p>
-                    <div class="blog-footer">
-                        <span class="blog-read-time">10 min read</span>
-                        <a href="/blog/prometheus-metrics-for-grpc-services/" class="blog-read-more">Read More
-                            &rarr;</a>
-                    </div>
-                </article>
-                <article class="blog-card">
-                    <div class="blog-meta">
-                        <span class="blog-date">Feb 2026</span>
-                        <span class="blog-tag">Kubernetes</span>
-                    </div>
-                    <h3><a href="/blog/building-kubernetes-operators-with-kubebuilder/">Building Custom Kubernetes
-                            Operators with Kubebuilder</a></h3>
-                    <p>A practical guide to building production-ready Kubernetes Operators using Kubebuilder, covering
-                        CRD design, reconciliation loops, and testing strategies.</p>
-                    <div class="blog-footer">
-                        <span class="blog-read-time">8 min read</span>
-                        <a href="/blog/building-kubernetes-operators-with-kubebuilder/" class="blog-read-more">Read More
-                            &rarr;</a>
-                    </div>
-                </article>
-                <article class="blog-card">
-                    <div class="blog-meta">
-                        <span class="blog-date">Jan 2026</span>
-                        <span class="blog-tag">AI</span>
-                    </div>
-                    <h3><a href="/blog/getting-started-with-rag-langchain-postgresql/">Getting Started with RAG Using
-                            LangChain and PostgreSQL</a></h3>
-                    <p>How to build a Retrieval-Augmented Generation pipeline using LangChain, pgvector, and OpenAI
-                        embeddings for intelligent document search.</p>
-                    <div class="blog-footer">
-                        <span class="blog-read-time">10 min read</span>
-                        <a href="/blog/getting-started-with-rag-langchain-postgresql/" class="blog-read-more">Read More
-                            &rarr;</a>
-                    </div>
-                </article>
-                <article class="blog-card">
-                    <div class="blog-meta">
-                        <span class="blog-date">Dec 2025</span>
-                        <span class="blog-tag">Go</span>
-                    </div>
-                    <h3><a href="/blog/designing-grpc-microservices-in-go/">Designing gRPC Microservices in Go: Patterns
-                            and Pitfalls</a></h3>
-                    <p>Lessons learned from building gRPC-based microservices at scale &mdash; covering service design,
-                        error handling, interceptors, and observability.</p>
-                    <div class="blog-footer">
-                        <span class="blog-read-time">12 min read</span>
-                        <a href="/blog/designing-grpc-microservices-in-go/" class="blog-read-more">Read More &rarr;</a>
-                    </div>
-                </article>
+                {% endfor %}
             </div>
             <div class="blog-pagination" id="blogPagination"></div>
         </div>
@@ -893,14 +595,6 @@ layout: null
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 Nagesh Dhope. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <script src="script.js?v=2.2"></script>
     <script>
         (function () {
             var perPage = 4;
@@ -941,6 +635,3 @@ layout: null
             showPage(1);
         })();
     </script>
-</body>
-
-</html>
