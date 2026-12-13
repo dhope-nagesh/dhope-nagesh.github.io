@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="460" viewBox="0 0 880 460" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <marker id="arrowGreen" markerWidth="9" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 9 3, 0 6" fill="#10b981"/>
+    </marker>
+    <marker id="arrowRed" markerWidth="9" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 9 3, 0 6" fill="#f43f5e"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="880" height="460" rx="12" fill="#0f172a"/>
+
+  <!-- Title -->
+  <text x="440" y="34" text-anchor="middle" fill="#f8fafc" font-family="Arial, sans-serif" font-size="18" font-weight="bold">Controlled Switchover vs. Unplanned Failover</text>
+
+  <!-- Left Column: Controlled Switchover -->
+  <rect x="30" y="56" width="395" height="380" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+  <text x="227" y="84" text-anchor="middle" fill="#34d399" font-family="Arial, sans-serif" font-size="15" font-weight="bold">Controlled Switchover (Planned, RPO = 0)</text>
+
+  <!-- Step 1 -->
+  <rect x="55" y="104" width="345" height="64" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="70" y="124" fill="#6ee7b7" font-family="Arial, sans-serif" font-size="12" font-weight="bold">1. Demote Current Primary (cluster-eu)</text>
+  <text x="70" y="142" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">Graceful Postgres shutdown flushes all WAL records</text>
+  <text x="70" y="158" fill="#a5b4fc" font-family="monospace" font-size="10">Writes .status.demotionToken (Timeline + LSN)</text>
+
+  <line x1="227" y1="168" x2="227" y2="192" stroke="#10b981" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+  <!-- Step 2 -->
+  <rect x="55" y="196" width="345" height="64" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="70" y="216" fill="#6ee7b7" font-family="Arial, sans-serif" font-size="12" font-weight="bold">2. Promote Replica with Token (cluster-us)</text>
+  <text x="70" y="234" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">Pass token to .spec.replica.promotionToken</text>
+  <text x="70" y="250" fill="#a5b4fc" font-family="monospace" font-size="10">Verifies exact LSN replay before Read-Write</text>
+
+  <line x1="227" y1="260" x2="227" y2="284" stroke="#10b981" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+  <!-- Step 3 -->
+  <rect x="55" y="288" width="345" height="64" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="70" y="308" fill="#6ee7b7" font-family="Arial, sans-serif" font-size="12" font-weight="bold">3. Automatic Re-sync (No Rebuild)</text>
+  <text x="70" y="326" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">Old primary shares common timeline history and</text>
+  <text x="70" y="342" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">automatically streams from cluster-us</text>
+
+  <!-- Outcome badge -->
+  <rect x="95" y="374" width="265" height="40" rx="20" fill="#064e3b" stroke="#34d399" stroke-width="1"/>
+  <text x="227" y="399" text-anchor="middle" fill="#a7f3d0" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Zero Data Loss &amp; Fast Switchback</text>
+
+  <!-- Right Column: Unplanned Failover -->
+  <rect x="455" y="56" width="395" height="380" rx="10" fill="#1e293b" stroke="#f43f5e" stroke-width="2"/>
+  <text x="652" y="84" text-anchor="middle" fill="#fb7185" font-family="Arial, sans-serif" font-size="15" font-weight="bold">Unplanned Failover (Disaster Recovery)</text>
+
+  <!-- Step 1 -->
+  <rect x="480" y="104" width="345" height="64" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="495" y="124" fill="#fda4af" font-family="Arial, sans-serif" font-size="12" font-weight="bold">1. Fence the Failed Primary (cluster-eu)</text>
+  <text x="495" y="142" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">Isolate network, remove DNS, or delete cluster</text>
+  <text x="495" y="158" fill="#fbbf24" font-family="Arial, sans-serif" font-size="10">Critical: prevents split-brain writes</text>
+
+  <line x1="652" y1="168" x2="652" y2="192" stroke="#f43f5e" stroke-width="2" marker-end="url(#arrowRed)"/>
+
+  <!-- Step 2 -->
+  <rect x="480" y="196" width="345" height="64" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="495" y="216" fill="#fda4af" font-family="Arial, sans-serif" font-size="12" font-weight="bold">2. Force-Promote Replica (No Token)</text>
+  <text x="495" y="234" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">Set .spec.replica.primary: cluster-us (token: null)</text>
+  <text x="495" y="250" fill="#a5b4fc" font-family="monospace" font-size="10">Replays local WALs &amp; increments Timeline (+1)</text>
+
+  <line x1="652" y1="260" x2="652" y2="284" stroke="#f43f5e" stroke-width="2" marker-end="url(#arrowRed)"/>
+
+  <!-- Step 3 -->
+  <rect x="480" y="288" width="345" height="64" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="495" y="308" fill="#fda4af" font-family="Arial, sans-serif" font-size="12" font-weight="bold">3. Rebuild Old Primary via pg_basebackup</text>
+  <text x="495" y="326" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">Diverged timeline prevents auto-rejoin; wipe</text>
+  <text x="495" y="342" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">old PVCs and re-bootstrap from cluster-us</text>
+
+  <!-- Outcome badge -->
+  <rect x="512" y="374" width="280" height="40" rx="20" fill="#4c0519" stroke="#fb7185" stroke-width="1"/>
+  <text x="652" y="399" text-anchor="middle" fill="#fecdd3" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Immediate Recovery (Possible Async RPO &gt; 0)</text>
+</svg>
