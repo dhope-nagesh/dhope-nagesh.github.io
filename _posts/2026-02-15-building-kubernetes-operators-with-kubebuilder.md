@@ -7,16 +7,16 @@ read_time: 8
 excerpt: "A practical guide to building production-ready Kubernetes Operators using Kubebuilder, covering CRD design, reconciliation loops, and testing strategies."
 ---
 
-Kubernetes Operators extend the platform's capabilities by encoding operational knowledge into software. In this post, I'll walk through how to build a production-ready operator using [Kubebuilder](https://kubebuilder.io), drawing from my experience building operators at EnterpriseDB.
+Kubernetes Operators encode day-2 operational knowledge (provisioning, failovers, upgrades) into a controller running inside the cluster. Here is a practical walkthrough of building one with [Kubebuilder](https://kubebuilder.io), based on patterns I used while working on Postgres operators at EnterpriseDB.
 
-## Why Build an Operator?
+## When Does an Operator Make Sense?
 
-If you're managing stateful applications on Kubernetes — databases, message queues, or any system that requires specific operational procedures — an operator lets you automate:
+Helm charts work well for stateless apps, but stateful systems like databases or message queues need runtime lifecycle management:
 
-- **Provisioning** — Create complex resources from a single custom resource
-- **Scaling** — Handle scale-up/down with application-aware logic
-- **Backup & Recovery** — Automate backup schedules and disaster recovery
-- **Upgrades** — Rolling upgrades with health checks and rollback
+- **Provisioning:** Turning a single high-level Custom Resource into StatefulSets, Services, Secrets, and PVCs.
+- **Scaling:** Adding or removing replicas safely while respecting application state and quorum.
+- **Backup and recovery:** Running scheduled backups and automating restores or point-in-time recovery.
+- **Rolling upgrades:** Updating instances one at a time after running application-level health checks.
 
 ## Getting Started with Kubebuilder
 
@@ -99,10 +99,11 @@ func (r *DatabaseReconciler) Reconcile(ctx context.Context, req ctrl.Request) (c
 }
 ```
 
-Key principles:
-- **Idempotent** — Running reconcile multiple times produces the same result
-- **Owns resources** — Use `controllerutil.SetControllerReference` so garbage collection works
-- **Status subresource** — Always update status to reflect actual state
+Three things matter most in `Reconcile`:
+
+- Make every step **idempotent**, because reconcile can run twice back-to-back or get interrupted halfway.
+- Set owner references with `controllerutil.SetControllerReference` so Kubernetes garbage-collects child resources automatically when the parent CR is deleted.
+- Keep `.status` updated via the status subresource so callers and `kubectl get` reflect reality rather than what the spec requested.
 
 ## Testing Strategies
 
@@ -140,16 +141,12 @@ func TestDatabaseReconciler(t *testing.T) {
 
 ## Production Considerations
 
-From running operators in production, here are lessons learned:
+A few things that only show up once an operator hits real clusters:
 
-1. **Use finalizers** for cleanup of external resources (cloud load balancers, DNS records)
-2. **Rate-limit reconciliation** to avoid thundering herd during cluster-wide events
-3. **Emit events** so users can `kubectl describe` to troubleshoot
-4. **Implement leader election** for high availability of the operator itself
-5. **Monitor with Prometheus** — expose reconcile duration, error counts, and queue depth
+1. **Use finalizers** when you manage external resources (cloud load balancers, DNS records, object-storage buckets) that Kubernetes garbage collection won't clean up.
+2. **Configure rate limiting and concurrency** so a node outage doesn't cause a thundering herd of reconciles across hundreds of CRs.
+3. **Emit Kubernetes events** (`r.Recorder.Event`) on key state transitions so operators can debug issues with `kubectl describe`.
+4. **Enable leader election** if you run more than one operator replica.
+5. **Export Prometheus metrics** for reconcile latency, error counts, and work-queue depth (controller-runtime gives you most of these out of the box).
 
-## Wrapping Up
-
-Kubebuilder provides excellent scaffolding, but building a robust operator requires understanding Kubernetes internals — ownership, garbage collection, finalizers, and the watch/cache mechanism. Start simple, test thoroughly with envtest, and iterate based on real operational needs.
-
-If you're building operators for database workloads, I'd also recommend looking at the [CloudNativePG](https://cloudnative-pg.io) project for inspiration on patterns for stateful workloads.
+Kubebuilder handles the scaffolding, but the real work is getting ownership, finalizers, and error requeuing right. Start with a narrow CR spec, cover the reconcile loop with `envtest`, and check out [CloudNativePG](https://cloudnative-pg.io) if you want a solid reference for how a production database operator structures its controllers.

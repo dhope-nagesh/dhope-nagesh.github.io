@@ -4,20 +4,20 @@ title: "Designing gRPC Microservices in Go: Patterns and Pitfalls"
 date: 2025-12-10
 tags: [Go, Microservices]
 read_time: 12
-excerpt: "Lessons learned from building gRPC-based microservices at scale — covering service design, error handling, interceptors, and observability."
+excerpt: "Practical lessons from building gRPC microservices in Go at scale, covering proto design, error handling, interceptors, and observability."
 ---
 
-After building several gRPC microservices at EnterpriseDB for cluster provisioning, tagging, and notification systems, I've gathered a set of patterns (and pitfalls) that I wish I'd known from the start. This post covers the practical aspects of designing gRPC services in Go.
+After building several gRPC microservices at EnterpriseDB for cluster provisioning, tagging, and notification systems, I ran into the same set of design mistakes and sharp edges more than once. Here are the patterns I now stick to when designing gRPC services in Go.
 
 ## Why gRPC?
 
-REST is the default choice for many teams, but gRPC offers compelling advantages for internal service-to-service communication:
+REST is still the default for public APIs, but for internal service-to-service calls gRPC solves several problems out of the box:
 
-- **Strong typing** — Protobuf schemas enforce contracts at compile time
-- **Performance** — Binary serialization + HTTP/2 multiplexing
-- **Code generation** — Auto-generated clients in any language
-- **Streaming** — Built-in support for server, client, and bidirectional streaming
-- **Deadlines** — First-class support for request timeouts that propagate across services
+- **Strong typing:** Protobuf schemas enforce contracts at compile time instead of relying on runtime JSON checks.
+- **Efficiency:** Binary serialization over HTTP/2 multiplexing keeps payload overhead and connection counts low.
+- **Code generation:** Client and server stubs are generated across languages from a single `.proto` source.
+- **Streaming:** Server, client, and bidirectional streaming are built into the protocol.
+- **Deadlines:** Request timeouts propagate automatically across service hops via `context.Context`.
 
 ## Protobuf Design Principles
 
@@ -49,11 +49,11 @@ message CreateClusterResponse {
 }
 ```
 
-Key design rules:
+A few rules save a lot of migration pain later:
 
-1. **Use request/response wrappers** — Even for single-field RPCs, always use a message wrapper. This lets you add fields later without breaking the API.
-2. **Version your packages** — Use `v1`, `v2` etc. so you can evolve APIs without breaking consumers.
-3. **Prefer specific field types** — Use `google.protobuf.Timestamp` for times, `google.protobuf.Duration` for durations, not strings.
+1. **Wrap every RPC input and output in its own message.** Even if an RPC only takes a single `id`, use `GetClusterRequest` and `GetClusterResponse`. Returning a bare string or reusing a shared message makes adding fields backwards-incompatible later.
+2. **Version your packages (`v1`, `v2`).** It gives consumers an explicit upgrade path when breaking changes are unavoidable.
+3. **Use standard well-known types.** Reach for `google.protobuf.Timestamp` and `google.protobuf.Duration` instead of string-formatted dates or integer milliseconds.
 
 ## Server Structure
 
@@ -98,7 +98,7 @@ func (s *ClusterServer) CreateCluster(
 }
 ```
 
-Always embed `Unimplemented*Server` — it ensures forward compatibility when you add new RPCs.
+Always embed `Unimplemented*Server`. Without it, adding a new RPC to the `.proto` file breaks compilation until every implementation is updated.
 
 ## Error Handling Done Right
 
@@ -151,7 +151,7 @@ The [grpc-ecosystem/go-grpc-middleware](https://github.com/grpc-ecosystem/go-grp
 
 ## Observability
 
-For production services, you need three pillars:
+When something breaks across five hops, you want metrics, traces, and structured logs wired in from the start:
 
 ### Metrics (Prometheus)
 
@@ -162,7 +162,7 @@ grpcprom := grpcprometheus.NewServerMetrics(
 grpcprom.InitializeMetrics(server)
 ```
 
-This gives you request rate, error rate, and latency histograms — per method.
+This exposes request rate, error rate, and latency histograms broken down by gRPC method.
 
 ### Tracing (OpenTelemetry)
 
@@ -193,16 +193,10 @@ func loggingInterceptor(logger *slog.Logger) grpc.UnaryServerInterceptor {
 
 ## Common Pitfalls
 
-1. **Not propagating deadlines** — Always pass the `ctx` from the incoming request to downstream calls. gRPC deadlines propagate automatically through context.
+1. **Dropping request context:** Always pass the incoming `ctx` to downstream calls so deadlines and cancellations propagate. Creating a fresh `context.Background()` mid-request silently bypasses timeouts.
+2. **Mismanaging client connections:** A single `grpc.ClientConn` multiplexes concurrent RPCs over HTTP/2, so reuse it as a long-lived client rather than opening a connection per request. Only add a connection pool when profiling shows single-connection saturation.
+3. **Hitting the 4MB message limit:** gRPC caps inbound messages at 4MB by default. For large payloads, switch to streaming or raise the limit intentionally rather than bumping it blindly.
+4. **Skipping health checks:** Implement the [gRPC Health Checking Protocol](https://github.com/grpc/grpc/blob/master/doc/health-checking.md) so Kubernetes readiness and liveness probes can talk to the service natively.
+5. **Turning off reflection in dev:** Register the gRPC reflection service in non-production environments so `grpcurl` and `grpcui` work without local `.proto` files.
 
-2. **Ignoring connection management** — Use connection pooling on the client side. A single `grpc.ClientConn` multiplexes over HTTP/2, but if you need higher throughput, use a pool.
-
-3. **Large messages** — gRPC has a default 4MB message limit. If you need to transfer large data, use streaming or bump the limit explicitly.
-
-4. **Missing health checks** — Implement the [gRPC Health Checking Protocol](https://github.com/grpc/grpc/blob/master/doc/health-checking.md) for Kubernetes readiness/liveness probes.
-
-5. **Not using reflection in development** — Register the reflection service so tools like `grpcurl` and `grpcui` work out of the box.
-
-## Wrapping Up
-
-gRPC with Go is a powerful combination for building internal microservices. Invest in your proto design (it's your API), leverage interceptors for cross-cutting concerns, and prioritize observability from day one. The upfront investment in strong typing and code generation pays dividends as your service mesh grows.
+Getting the `.proto` contracts right up front and keeping cross-cutting concerns in interceptors pays off quickly once multiple teams start depending on your service.

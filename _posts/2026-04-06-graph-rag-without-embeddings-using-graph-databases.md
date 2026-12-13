@@ -7,9 +7,9 @@ read_time: 13
 excerpt: "Why embedding-based RAG fails on multi-hop and relationship-heavy questions, and how graph database retrieval can deliver more grounded, explainable answers."
 ---
 
-Embedding-based RAG is a great default, but it is not a silver bullet. In many production systems, the hard questions are not semantic similarity problems; they are **relationship reasoning** problems.
+Embedding-based RAG is a solid default when you want semantic search over unstructured text, but it breaks down when the question is really about **how entities relate to each other**.
 
-In this post, I'll show how to build **graph-based RAG without embeddings** using a graph database, and why this approach often outperforms embedding retrieval on complex enterprise queries.
+Here is how to build graph-based RAG without embeddings using a graph database, and when it beats vector similarity on operational queries.
 
 ## Where Embedding RAG Struggles
 
@@ -187,7 +187,7 @@ if __name__ == "__main__":
 
 ### 1. Multi-hop questions become first-class
 
-In graph RAG, multi-hop is just traversal depth. You can explicitly follow $n$ edges and apply constraints at each step.
+In graph RAG, multi-hop is just traversal depth. You can explicitly follow N edges and apply constraints at each step.
 
 ### 2. Entity disambiguation improves
 
@@ -229,20 +229,9 @@ But if your workload is primarily operational reasoning over known entities, gra
 
 ## Common Pitfalls in Graph RAG
 
-1. **Weak entity resolution**
-If aliases are unresolved, your graph fragments and recall drops.
+1. **Weak entity resolution:** If aliases (`payments-svc` vs `payments-service`) aren't normalized, the graph splits into disconnected islands and recall drops.
+2. **Overly dense graphs:** Connecting everything to everything adds noise during traversals. Keep edge types focused on real domain relationships.
+3. **Missing provenance links:** Always link graph facts back to source `DocChunk` nodes so the LLM has text evidence to quote.
+4. **Unbounded traversals:** Set explicit depth limits and `LIMIT` clauses so an accidental fan-out query doesn't stall latency.
 
-2. **Overly dense graphs**
-If everything connects to everything, traversal noise increases. Keep relation types meaningful.
-
-3. **No provenance links**
-Always keep links from graph facts back to source chunks for answer grounding.
-
-4. **Unbounded traversal**
-Apply depth limits and predicates, or query latency will grow quickly.
-
-## Conclusion
-
-Embedding RAG is great for semantic similarity, but it often struggles with relationship-heavy reasoning, strict constraints, and explainability. Graph databases solve these problems by making entities and relationships explicit, queryable, and auditable.
-
-If your users ask questions that sound like joins rather than summaries, graph-based RAG without embeddings is a strong architecture to adopt first.
+If most of your queries look like database joins across known entities (services, APIs, owners, regions, incidents) rather than open-ended summaries, graph-only retrieval is often simpler to operate and far easier to debug than a vector pipeline.

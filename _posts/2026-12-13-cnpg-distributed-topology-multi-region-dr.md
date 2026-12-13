@@ -9,7 +9,7 @@ excerpt: "A hands-on guide to multi-region disaster recovery in CloudNativePG us
 
 High availability inside a single Kubernetes cluster is largely a solved problem in [CloudNativePG (CNPG)](https://cloudnative-pg.io). When a primary pod fails, the operator uses Kubernetes Leases and quorum checks to automatically promote a healthy standby within seconds.
 
-Cross-region Disaster Recovery (DR) is a very different beast. In a multi-region setup, an automated failover triggered by a transient cross-region network partition is dangerous — it can easily create a split-brain scenario where two primaries accept diverging writes at the same time. For that reason, CNPG intentionally keeps **cross-cluster promotion operator-initiated**.
+Cross-region Disaster Recovery (DR) works differently. When a cross-region network link blips, automated promotion can easily leave you with two primaries accepting diverging writes (split-brain). To prevent that, CNPG intentionally keeps **cross-cluster promotion operator-initiated**.
 
 In CNPG, a **Replica Cluster** is an independent Kubernetes `Cluster` resource — typically deployed in a secondary region, availability zone, or separate Kubernetes cluster — kept in continuous physical recovery from a primary cluster via streaming replication and/or a WAL archive.
 
@@ -37,7 +37,7 @@ Understanding what PostgreSQL and CNPG do during a role change is critical befor
 
 ### Controlled Switchover (Planned, RPO = 0)
 
-A controlled switchover achieves **zero data loss (RPO = 0)** by coordinating a clean handoff between the two clusters:
+A controlled switchover achieves **RPO = 0** (zero data loss) by coordinating a clean handoff between the two clusters:
 
 1. **Demote the Current Primary:** You update `.spec.replica.primary` on the active primary to point to the replica cluster. CNPG gracefully shuts down PostgreSQL, flushes all remaining WAL records, and writes a cryptographic **`demotionToken`** to `.status.demotionToken` encoding the exact final timeline and WAL LSN.
 2. **Promote the Replica:** You pass that token into `.spec.replica.promotionToken` on the replica cluster while updating `.spec.replica.primary` to itself. The replica verifies it has replayed up to that exact LSN before promoting to read-write.
@@ -378,7 +378,7 @@ kubectl exec -it cluster-eu-1 -n eu -- psql -U postgres -c "SELECT * FROM dr_tes
 
 ## Key Takeaways for Production
 
-When taking CNPG Distributed Topology from a `kind` lab into real multi-region production clusters, keep three guardrails in place:
+Before moving CNPG Distributed Topology from a `kind` lab into real multi-region clusters, keep three things in mind:
 
 - **Always verify PEM key headers:** Ensure CA and replication TLS secrets use traditional PKCS#1 (`-----BEGIN RSA PRIVATE KEY-----`) or EC (`-----BEGIN EC PRIVATE KEY-----`) headers, or let CNPG generate the CA secret natively.
 - **Add Object Store WAL Archiving:** In production multi-region deployments, configure `barmanObjectStore` inside `.spec.externalClusters` alongside streaming replication so replicas can catch up from S3/GCS if transient network drops exceed `wal_keep_size`.

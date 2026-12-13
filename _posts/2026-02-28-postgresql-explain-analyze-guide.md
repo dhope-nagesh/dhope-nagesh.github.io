@@ -4,10 +4,10 @@ title: "PostgreSQL EXPLAIN and ANALYZE: A Practical Guide to Query Plans"
 date: 2026-02-28
 tags: [PostgreSQL, Performance]
 read_time: 14
-excerpt: "A deep dive into PostgreSQL's EXPLAIN and ANALYZE commands — learn to read query plans, understand node types, spot performance bottlenecks, and optimize slow queries with real-world examples."
+excerpt: "Reading PostgreSQL EXPLAIN and EXPLAIN ANALYZE output — scan types, join nodes, buffer stats, and fixing slow queries with concrete examples."
 ---
 
-If your [PostgreSQL](https://www.postgresql.org) queries are slow and you're guessing why, you're doing it wrong. `EXPLAIN` and `ANALYZE` are the tools that show you exactly what the database is doing — which indexes it's using (or ignoring), how it's joining tables, and where time is being spent. This post is a hands-on guide to reading and acting on query plans.
+When a [PostgreSQL](https://www.postgresql.org) query is slow, guessing which index to add rarely works. `EXPLAIN` and `EXPLAIN ANALYZE` show you what the planner actually chose: which indexes it used or skipped, how it joined tables, and where the milliseconds went.
 
 ## EXPLAIN vs EXPLAIN ANALYZE
 
@@ -491,16 +491,12 @@ Execution Time: 5.143 ms
 
 ## Quick Reference Checklist
 
-1. **Always use `EXPLAIN ANALYZE`** for real debugging — `EXPLAIN` alone is just an estimate
-2. **Add `BUFFERS`** to see cache hit ratios — `EXPLAIN (ANALYZE, BUFFERS)`
-3. **Check row estimates vs actuals** — large discrepancies mean stale statistics
-4. **Run `ANALYZE`** on tables after bulk data changes
-5. **Look for `Seq Scan` with high `Rows Removed by Filter`** — usually needs an index
-6. **Watch for disk sorts** — increase `work_mem` or add indexes
-7. **Use [explain.dalibo.com](https://explain.dalibo.com)** to visualize complex plans
-8. **Don't over-index** — each index slows writes and consumes storage
-9. **Test with production-like data** — plans change dramatically with different data distributions
+1. **Use `EXPLAIN ANALYZE` when debugging latency** (`EXPLAIN` alone only shows planner estimates).
+2. **Include `BUFFERS`** (`EXPLAIN (ANALYZE, BUFFERS)`) to spot cold-cache disk reads vs buffer hits.
+3. **Compare estimated vs actual rows.** Big gaps usually mean stale table statistics (`ANALYZE <table>;`).
+4. **Watch for `Seq Scan` with high `Rows Removed by Filter`** on large tables.
+5. **Check sort nodes for `external merge Disk`**, which means `work_mem` is too small or an ordered index is missing.
+6. **Paste large JSON plans into [explain.dalibo.com](https://explain.dalibo.com)** instead of squinting at 200 lines of indented text.
+7. **Test against production-like row counts and skew.** A query plan on 1,000 local seed rows often looks nothing like the plan on 10 million skewed rows.
 
-## Conclusion
-
-`EXPLAIN ANALYZE` is the single most important tool for PostgreSQL performance work. It replaces guesswork with data. The key is to read plans bottom-up (innermost nodes execute first), watch for large gaps between estimated and actual rows, and look for sequential scans on large tables that could benefit from indexes. With practice, reading query plans becomes second nature — and your queries will be faster for it.
+Read plans bottom-up (innermost nodes execute first), check where row estimates diverge from reality, and focus on the single node burning most of the execution time.

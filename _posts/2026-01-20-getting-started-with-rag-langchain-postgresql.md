@@ -4,27 +4,24 @@ title: "Getting Started with RAG Using LangChain and PostgreSQL"
 date: 2026-01-20
 tags: [AI, Python, LangChain]
 read_time: 10
-excerpt: "How to build a Retrieval-Augmented Generation pipeline using LangChain, pgvector, and OpenAI embeddings for intelligent document search."
+excerpt: "Building a Retrieval-Augmented Generation pipeline with LangChain, PostgreSQL pgvector, and OpenAI embeddings for document search."
 ---
 
-Retrieval-Augmented Generation (RAG) has become the go-to pattern for building AI applications that need to answer questions over your own data. Instead of fine-tuning a model, you retrieve relevant context at query time and feed it to the LLM. In this post, I'll show how to build a RAG pipeline using LangChain and PostgreSQL with pgvector.
+If you want an LLM to answer questions over your own documentation or internal runbooks, fine-tuning is rarely the right starting point. Fine-tuning teaches style and format, not reliably up-to-date facts. Retrieval-Augmented Generation (RAG) solves this by fetching relevant snippets at query time and passing them into the prompt.
 
-## Why RAG?
+Here is how to put together a working RAG pipeline with LangChain and PostgreSQL using the `pgvector` extension.
 
-Large Language Models are powerful but have two key limitations:
+## How RAG Works
 
-1. **Knowledge cutoff** — They don't know about your private data or recent events
-2. **Hallucination** — They can confidently generate incorrect information
+An LLM on its own hits two walls with private data: it wasn't trained on your internal docs, and when it doesn't know something, it often invents an answer anyway. RAG narrows that gap in three steps:
 
-RAG addresses both by grounding the LLM's responses in actual retrieved documents. The architecture is straightforward:
-
-1. **Ingest** — Split documents into chunks, generate embeddings, store in a vector database
-2. **Retrieve** — Given a user query, find the most relevant chunks via similarity search
-3. **Generate** — Pass the retrieved chunks as context to the LLM for answer generation
+1. **Ingest:** Split source documents into chunks, compute embeddings, and store them in a vector index.
+2. **Retrieve:** Embed the incoming question and pull the closest matching chunks.
+3. **Generate:** Hand those chunks to the LLM as context and instruct it to answer from them.
 
 ## Setting Up pgvector
 
-PostgreSQL with the pgvector extension is an excellent choice for vector storage — you get a battle-tested database with full SQL capabilities plus vector similarity search:
+Using PostgreSQL with `pgvector` lets you keep vector search inside a database you already know how to back up, monitor, and query with SQL:
 
 ```sql
 CREATE EXTENSION vector;
@@ -75,13 +72,13 @@ vectorstore = PGVector.from_documents(
 
 ### Chunking Strategy Matters
 
-The choice of chunk size and overlap significantly affects retrieval quality:
+Chunk size and overlap have an outsized impact on answer quality:
 
-- **Too small** (< 200 tokens) — Loses context, retrieves fragments
-- **Too large** (> 2000 tokens) — Dilutes the relevant information
-- **Sweet spot** — 500-1000 tokens with 10-20% overlap
+- Under 200 tokens, chunks lose surrounding context and you end up retrieving disconnected fragments.
+- Over 2,000 tokens, the relevant answer gets buried in unrelated text.
+- 500 to 1,000 tokens with 10–20% overlap is a good default starting point.
 
-Use `RecursiveCharacterTextSplitter` as it respects document structure (paragraphs, sentences) rather than cutting mid-sentence.
+`RecursiveCharacterTextSplitter` splits along paragraph and sentence boundaries first before falling back to character limits, which avoids slicing sentences in half.
 
 ## Building the Query Pipeline
 
@@ -163,15 +160,12 @@ Add a cross-encoder re-ranking step after initial retrieval to improve precision
 
 ## Why PostgreSQL for Vector Search?
 
-Using pgvector over a dedicated vector database has practical advantages:
+Running `pgvector` instead of spinning up a separate vector database keeps the stack simple:
 
-1. **Operational simplicity** — One database to manage, back up, and monitor
-2. **Transactional consistency** — Embeddings and metadata update atomically
-3. **Rich queries** — Combine vector search with SQL joins, aggregations, and filters
-4. **Existing infrastructure** — If you already run Postgres, just add the extension
+1. **One database to operate:** Backups, replication, upgrades, and monitoring stay in Postgres.
+2. **Atomic updates:** Documents, metadata, and embeddings live in the same transaction, so they don't drift out of sync.
+3. **SQL + vector filtering:** You can join vector results against relational tables or filter by `JSONB` fields in one query.
 
-For most use cases under a few million vectors, pgvector performs well. For larger scale, consider HNSW indexes (supported since pgvector 0.5.0) for better query performance.
+Up to a few million vectors, `pgvector` holds up well. At larger scales or tighter latency targets, switch from `ivfflat` to an HNSW index (available since pgvector 0.5.0).
 
-## Wrapping Up
-
-RAG with LangChain and PostgreSQL is a pragmatic approach to building AI-powered applications over your own data. Start with the basic pipeline, measure retrieval quality, and iterate on chunking strategy and retrieval methods. The combination of LangChain's abstractions with PostgreSQL's reliability makes for a production-friendly stack.
+Start with the minimal pipeline above, inspect the chunks your retriever actually returns for a handful of real queries, and tune chunking or re-ranking from there. Most RAG quality bugs turn out to be retrieval bugs, not LLM bugs.

@@ -4,28 +4,26 @@ title: "Building an MCP Server for a Todo App with FastAPI and LangChain"
 date: 2026-03-03
 tags: [AI, Python, MCP]
 read_time: 14
-excerpt: "How to build a Model Context Protocol (MCP) server using FastAPI for a todo application — complete with a notification system and a LangChain agent that manages tasks through natural language."
+excerpt: "Building a Model Context Protocol (MCP) server for a todo app with FastAPI, a separate notification server, and a LangChain agent."
 ---
 
-The [Model Context Protocol (MCP)](https://modelcontextprotocol.io) is an open standard that lets AI models interact with external tools and data sources through a unified interface. Instead of building custom integrations for every tool, you expose capabilities as MCP tools and resources — and any MCP-compatible AI agent can use them.
+The [Model Context Protocol (MCP)](https://modelcontextprotocol.io) gives AI models a standard way to discover and call external tools and data sources instead of writing custom glue code per integration.
 
-In this post, we'll build a complete MCP server for a todo application using [FastAPI](https://fastapi.tiangolo.com), add a notification system for todo events, and wire it all up to a [LangChain](https://www.langchain.com) agent that manages tasks through natural language.
+Here is how to put together a working multi-server setup using [FastAPI](https://fastapi.tiangolo.com) and [LangChain](https://www.langchain.com):
 
-## What We're Building
-
-1. **A Todo MCP Server** — Exposes CRUD operations on todos as MCP tools
-2. **A Notification MCP Server** — Sends notifications (email, Slack, webhook) when todo events occur
-3. **A LangChain Agent** — Uses both MCP servers to manage tasks via natural conversation
+1. **Todo MCP Server (`:8001`):** Exposes todo CRUD operations and read-only resources.
+2. **Notification MCP Server (`:8002`):** Handles email, Slack, and webhook alerts for todo events.
+3. **LangChain Agent:** Connects to both servers over SSE and translates user requests into tool calls.
 
 ## MCP Concepts in 60 Seconds
 
-MCP defines three core primitives:
+MCP defines three primitives:
 
-- **Tools** — Functions the AI can call (like `create_todo`, `send_notification`)
-- **Resources** — Data the AI can read (like a list of todos, or a specific todo by ID)
-- **Prompts** — Reusable prompt templates the AI can use
+- **Tools:** Functions the model can invoke (`create_todo`, `send_notification`).
+- **Resources:** Read-only data addressed by URI (`todo://list`, `todo://{todo_id}`).
+- **Prompts:** Reusable prompt templates exposed by the server.
 
-The protocol uses JSON-RPC over stdio or HTTP (Server-Sent Events). We'll use the HTTP transport with FastAPI.
+MCP supports JSON-RPC over `stdio` or HTTP (Server-Sent Events). Since we are running two independent services, we will use SSE over HTTP with FastAPI.
 
 ## Project Structure
 
@@ -506,7 +504,7 @@ uvicorn notification_server:app --host 0.0.0.0 --port 8002
 
 ## Step 4: LangChain Agent with MCP Tools
 
-Now the exciting part — connecting both MCP servers to a LangChain agent. The agent can manage todos and send notifications using natural language:
+Next, connect both MCP servers to a LangChain agent so it can manage todos and dispatch notifications from one conversation:
 
 ```python
 # agent.py
@@ -670,36 +668,29 @@ Assistant: Done! I marked "Review the Q1 report" as completed and sent
   - Email to boss@company.com: "Todo completed: Review the Q1 report"
 ```
 
-The agent seamlessly chains tools across both MCP servers — it called `mark_complete` on the todo server and `notify_todo_event` on the notification server in a single turn.
+The agent chains `mark_complete` on the todo server and `notify_todo_event` on the notification server in a single turn without any hard-coded orchestration between them.
 
 ## Key Design Decisions
 
 ### Why Two Separate MCP Servers?
 
-Separating todo management from notifications follows the single-responsibility principle. Each server can be:
-
-- **Scaled independently** — The notification server may need more resources during high-traffic periods
-- **Reused across projects** — The notification MCP server works with any application, not just todos
-- **Developed by different teams** — Clear ownership boundaries
+Keeping todo state separate from notification delivery lets you scale the notification server independently, reuse it across other apps, and maintain clear boundaries between services.
 
 ### Why FastAPI for MCP?
 
-FastAPI is a natural fit for MCP servers:
-
-1. **Native async support** — MCP's SSE transport benefits from async I/O
-2. **Pydantic integration** — MCP tool parameters map directly to Pydantic models
-3. **Auto-generated docs** — You get Swagger UI at `/docs` for free, useful during development
-4. **Middleware ecosystem** — Add authentication, CORS, rate limiting without touching MCP code
+- **Async I/O:** FastAPI handles MCP's SSE transport cleanly under concurrent connections.
+- **Pydantic schemas:** Tool arguments map straight to Pydantic models.
+- **Built-in middleware:** Auth, CORS, and rate limiting wrap the mounted ASGI app without touching tool definitions.
 
 ### Tool Design Tips
 
-Good MCP tool design makes or breaks the agent experience:
+MCP tool reliability depends heavily on how you define the interface:
 
-- **Clear docstrings** — The AI reads them to decide when and how to use each tool
-- **Specific parameter names** — `todo_id` is better than `id`
-- **Sensible defaults** — Make common cases require fewer arguments
-- **Return structured data** — Include status codes and error messages the AI can act on
-- **Granular tools** — Prefer `mark_complete` over a generic `update_todo` for common operations
+- Write clear docstrings, because the LLM decides when and how to call a tool based on them.
+- Use explicit parameter names (`todo_id` rather than `id`).
+- Provide sensible defaults so common calls stay short.
+- Return structured JSON with clear `status` and `error` fields the model can recover from.
+- Prefer focused tools like `mark_complete` over forcing every action through a generic `update_todo`.
 
 ## Adding Authentication
 
@@ -736,6 +727,4 @@ httpx>=0.28.0
 
 ## Wrapping Up
 
-MCP gives you a clean way to expose application functionality to AI agents. By building MCP servers with FastAPI, you get a production-grade HTTP stack with minimal boilerplate. The combination of a todo MCP server, a notification MCP server, and a LangChain agent demonstrates how to compose multiple MCP servers into a cohesive AI-powered workflow.
-
-The key takeaway: **design your MCP tools like you design APIs** — clear naming, good documentation, sensible defaults, and separation of concerns. The AI agent is just another client consuming your interface.
+Design MCP tools the same way you design HTTP or gRPC APIs: clear names, accurate parameter descriptions, predictable error payloads, and clean separation between services. Once those boundaries are right, an agent can compose tools across multiple servers with very little prompt engineering.

@@ -1,29 +1,25 @@
 ---
 layout: post
-title: "MCP for PostgreSQL: AI-Powered Database Management with pg-airman-mcp"
+title: "MCP for PostgreSQL: Query Analysis and Index Tuning with pg-airman-mcp"
 date: 2026-05-02
 tags: [PostgreSQL, AI, MCP, Performance]
 read_time: 16
-excerpt: "How to connect AI assistants directly to PostgreSQL using pg-airman-mcp — a Model Context Protocol server that exposes 22 tools for schema exploration, query optimization, index tuning, and database health monitoring."
+excerpt: "Connecting AI assistants to PostgreSQL using pg-airman-mcp — 22 MCP tools for schema inspection, EXPLAIN plans, hypothetical index tuning with hypopg, and health checks."
 ---
 
-What if your AI assistant could directly explore your database schema, identify slow queries, recommend indexes, and run health checks — all through natural language? That's exactly what [pg-airman-mcp](https://github.com/EnterpriseDB/pg-airman-mcp) does.
+[pg-airman-mcp](https://github.com/EnterpriseDB/pg-airman-mcp) is an open-source [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server built by [EnterpriseDB](https://www.enterprisedb.com) that connects PostgreSQL to AI clients like Claude. It exposes **22 tools** for schema exploration, query analysis, index tuning, and health monitoring.
 
-Built by [EnterpriseDB](https://www.enterprisedb.com), pg-airman-mcp is an open-source [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server that bridges PostgreSQL databases with AI assistants like Claude. It exposes **22 tools** spanning schema exploration, query optimization, index tuning, and production health monitoring — and it pairs LLM reasoning with classical, deterministic optimization algorithms rather than relying solely on AI-generated guesses.
+What makes it useful in practice is that it doesn't ask an LLM to guess indexes from thin air. Instead, it runs deterministic optimization algorithms backed by `pg_stat_statements` and `hypopg` hypothetical indexes, and lets the LLM present and coordinate the results.
 
-In this post, we'll set it up, walk through real examples using the tools it exposes, and see how it turns your AI assistant into a capable DBA sidekick.
+## Why Use pg-airman-mcp?
 
-## Why MCP for PostgreSQL?
+A few design choices make it safer to point at real databases than generic SQL MCP wrappers:
 
-Traditional database management involves jumping between `psql`, monitoring dashboards, manual `EXPLAIN ANALYZE` runs, and index tuning spreadsheets. MCP changes this by giving AI assistants structured access to your database through well-defined tools.
-
-pg-airman-mcp stands out from other Postgres MCP servers because it:
-
-- Uses an **industrial-strength index tuning algorithm** adapted from Microsoft SQL Server's Anytime Algorithm — it explores thousands of potential index combinations using hypothetical indexes (`hypopg`) instead of just guessing
-- Supports both **restricted (read-only)** and **unrestricted** access modes — safe for production
-- Includes a **semantic knowledge base** so your AI assistant can search schema using natural language
-- Provides **governance features** like purpose logging and session token tracing for audit trails
-- Targets PostgreSQL versions **14 through 18**
+- **Simulated index tuning:** Uses an Anytime Algorithm (adapted from SQL Server's index tuning advisor) together with `hypopg` virtual indexes to test candidate indexes against the Postgres planner before creating anything on disk.
+- **Restricted mode:** Supports `--access-mode=restricted` for read-only transactions with execution timeouts.
+- **Semantic schema search:** Includes a vector knowledge base (`aidb`) for natural-language lookup across large schemas.
+- **Auditability:** Sets `application_name` and traces session tokens for query auditing.
+- **Version coverage:** Targets PostgreSQL 14 through 18.
 
 ## Setting Up pg-airman-mcp
 
@@ -182,7 +178,7 @@ All KB tools call `aidb.*` SQL functions directly (e.g., `search_kb` calls `aidb
 
 #### What Works Without Any Extensions?
 
-With vanilla PostgreSQL (no extensions at all), you still get **7 fully functional tools**: `list_schemas`, `list_objects`, `get_object_details`, `execute_sql`, `explain_query` (basic mode without hypothetical indexes), `add_comment_to_object`, `remove_comment`, and `analyze_db_health`. That covers schema exploration, SQL execution, documentation, and health monitoring — a solid baseline even without extensions.
+With vanilla PostgreSQL (no extensions at all), you still get **8 working tools**: `list_schemas`, `list_objects`, `get_object_details`, `execute_sql`, `explain_query` (basic mode without hypothetical indexes), `add_comment_to_object`, `remove_comment`, and `analyze_db_health`. That covers schema exploration, SQL execution, documentation, and health monitoring out of the box.
 
 Let's see these in action with a sample e-commerce database.
 
@@ -361,7 +357,7 @@ Tool: analyze_query_indexes
        Note: Also benefits query #3 from top queries
 ```
 
-This is where pg-airman-mcp shines. It doesn't just guess — it creates hypothetical indexes using `hypopg`, re-runs the query planner against them, and measures the estimated improvement. The underlying algorithm explores combinations of multi-column indexes and evaluates trade-offs between read performance gains and write overhead.
+Instead of guessing which index might help, pg-airman-mcp creates hypothetical indexes with `hypopg`, runs the Postgres query planner against them, and compares the cost estimates while weighing read speedups against write overhead.
 
 Let's verify by simulating the index in the explain plan:
 
@@ -614,17 +610,8 @@ Every query execution is logged with the `application_name` set in PostgreSQL, a
 
 ## Wrapping Up
 
-pg-airman-mcp turns your AI assistant into a database-aware collaborator that can:
+Pairing MCP's tool interface with real PostgreSQL telemetry (`pg_stat_statements`, `EXPLAIN`, and `hypopg`) keeps the assistant grounded in actual planner costs and database statistics rather than plausible-looking SQL guesses.
 
-- **Explore** schemas without you pasting DDL
-- **Find** slow queries from actual production statistics
-- **Recommend** indexes using real optimization algorithms, not guesswork
-- **Monitor** database health across multiple dimensions
-- **Document** your schema with persistent comments
-- **Encode** team knowledge as searchable, reusable aliases
+If you already inspect slow queries manually with [EXPLAIN ANALYZE](/blog/postgresql-explain-analyze-guide/), pg-airman-mcp automates most of that investigation loop while adding hypothetical index simulation and restricted read-only execution for production safety.
 
-The combination of MCP's structured tool protocol with PostgreSQL-specific optimization algorithms means you get answers grounded in actual database statistics and query plans — not just LLM-generated SQL that "looks right."
-
-If you're already using [EXPLAIN ANALYZE](/blog/postgresql-explain-analyze-guide/) to debug queries manually, pg-airman-mcp automates that workflow while adding index simulation and workload analysis on top. And if you've built [MCP servers](/blog/building-mcp-server-for-todo-app-with-fastapi-and-langchain/) before, this is a great example of a production-grade server with governance, access control, and real algorithmic depth.
-
-Get started: [github.com/EnterpriseDB/pg-airman-mcp](https://github.com/EnterpriseDB/pg-airman-mcp)
+Repository: [github.com/EnterpriseDB/pg-airman-mcp](https://github.com/EnterpriseDB/pg-airman-mcp)

@@ -4,19 +4,18 @@ title: "How to Add Prometheus Metrics for gRPC Services"
 date: 2026-03-01
 tags: [Go, Observability]
 read_time: 10
-excerpt: "A step-by-step guide to instrumenting your gRPC services with Prometheus metrics using Go interceptors — covering latency histograms, request counters, and Grafana dashboards."
+excerpt: "Instrumenting Go gRPC services with Prometheus metrics using interceptors, latency histograms, ServiceMonitors, and PromQL queries."
 ---
 
-Observability is a cornerstone of running reliable microservices in production. If you're building gRPC services in Go, adding Prometheus metrics gives you deep visibility into request rates, error rates, and latency distributions. In this post, I'll walk through how to instrument a gRPC service with Prometheus from scratch.
+When a gRPC service slows down in production, logs alone won't tell you whether latency spiked on one RPC method or across an entire downstream dependency. Wiring Prometheus into your Go gRPC servers and clients gives you request rates, error ratios, and latency percentiles out of the box.
 
 ## Why Prometheus for gRPC?
 
-Prometheus is the de facto standard for metrics in cloud-native environments. It pairs naturally with gRPC because:
+Prometheus fits Kubernetes-based gRPC services well:
 
-- **Pull-based model** works well with Kubernetes service discovery
-- **Histogram metrics** give you percentile latencies without pre-aggregation
-- **Label-based querying** lets you slice metrics by method, status code, and service
-- **Grafana integration** provides rich dashboards out of the box
+- Its pull model pairs cleanly with Kubernetes service discovery and `ServiceMonitor` CRDs.
+- Histograms give you `p50`, `p95`, and `p99` latencies without needing client-side aggregation.
+- Labels let you slice traffic by `grpc_method`, `grpc_code`, and service without changing application handlers.
 
 ## Setting Up Dependencies
 
@@ -220,21 +219,10 @@ The grpc-ecosystem project provides a ready-made Grafana dashboard. Import dashb
 
 ## Best Practices
 
-1. **Always expose metrics on a separate port** — Don't mix your metrics endpoint with your gRPC port. Use `:9090` or `:2112` for metrics.
+1. **Serve `/metrics` on a separate HTTP port** (such as `:9090` or `:2112`) rather than sharing the gRPC port.
+2. **Tune histogram buckets to your SLAs.** Default Prometheus buckets stop being granular around typical sub-second RPC targets; if your p99 budget is 200ms, add buckets around 50ms, 100ms, 150ms, and 200ms.
+3. **Watch label cardinality.** Never put user IDs, request IDs, or tenant IDs in Prometheus labels — stick to `grpc_method`, `grpc_code`, and coarse dimensions like region.
+4. **Alert on RED signals** (Rate, Errors, Duration): sudden drops in request rate, elevated non-`OK` response ratios, and p99 latency breaches.
+5. **Enable `EnableClientHandlingTimeHistogram()`** on client interceptors as well so you can separate slow downstream calls from slow local handlers.
 
-2. **Use histogram buckets wisely** — The default buckets work for most cases, but tune them for your SLA. If your p99 target is 200ms, ensure you have buckets around that range.
-
-3. **Label cardinality matters** — Avoid adding high-cardinality labels (like user IDs) to metrics. Stick to method names, status codes, and service names.
-
-4. **Set up alerts on golden signals** — Use the RED method (Rate, Errors, Duration) to create alerts:
-   - Request rate drops below baseline
-   - Error rate exceeds threshold
-   - P99 latency exceeds SLA
-
-5. **Enable `EnableClientHandlingTimeHistogram()`** on client interceptors too — This is easy to forget but critical for understanding downstream latency.
-
-## Conclusion
-
-Adding Prometheus metrics to your gRPC services is straightforward with the `go-grpc-prometheus` library. The interceptor pattern means you get comprehensive metrics with minimal code changes. Combined with Kubernetes ServiceMonitors and Grafana dashboards, you get full observability into your service mesh without any application-level changes to your handlers.
-
-The key takeaway: **instrument early**. Adding metrics after an incident is too late. Bake observability into your service template from day one, and every new service you spin up will be observable by default.
+Instrumenting gRPC with `go-grpc-prometheus` takes only a few lines at server startup, and wiring it into your base service template early saves a lot of guesswork during your first production incident.
