@@ -4,6 +4,7 @@ title: "CloudNativePG Distributed Topology: Multi-Region DR, Controlled Switchov
 date: 2026-12-13
 tags: [Kubernetes, PostgreSQL]
 read_time: 12
+og_image: /assets/images/cnpg-distributed-topology/og-cover.jpg
 excerpt: "A hands-on guide to multi-region disaster recovery in CloudNativePG using Distributed Topology — covering mTLS streaming replication, zero-data-loss switchovers with demotionToken, unplanned failover, and a full local lab in kind."
 ---
 
