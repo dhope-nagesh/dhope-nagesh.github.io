@@ -28,8 +28,9 @@ Jekyll-based personal portfolio and technical blog for Nagesh Dhope (Staff SDE).
 
 ### Adding a new blog post
 1. Create `_posts/YYYY-MM-DD-slug.md` with front matter: `layout: post`, `title`, `date`, `tags` (array), `read_time`, `excerpt`
-2. Both `pages/index.html` and `pages/blog.html` automatically render posts from `site.posts`
-3. Tags will automatically appear in the blog listing page filters
+2. Place any post diagrams or images under `assets/images/<slug>/` and reference them as `/assets/images/<slug>/<file>`
+3. Both `pages/index.html` and `pages/blog.html` automatically render posts from `site.posts`
+4. Tags will automatically appear in the blog listing page filters
 
 ### Local development
 ```bash
@@ -50,6 +51,9 @@ Push to `main` — GitHub Actions builds and deploys automatically.
 - No build tools, bundlers, or JS frameworks — keep it vanilla
 - CSS variables for all theme colors — never hardcode colors
 - Theme variables are in `:root` (light) and `[data-theme="dark"]` (dark) at top of `assets/css/styles.css`
-- Blog post tags should use existing tags when possible: `Go`, `Kubernetes`, `AI`, `Python`, `LangChain`, `LangFlow`, `PostgreSQL`, `Performance`, `Observability`, `Microservices`
+- Blog post tags should use existing tags when possible: `Go`, `Kubernetes`, `AI`, `Python`, `LangChain`, `LangFlow`, `PostgreSQL`, `Performance`, `Observability`, `Microservices`, `MCP`, `Design Pattern`
+- Keep blog prose direct and engineering-focused — avoid formulaic openings/conclusions, repeated `- **Label** — description` bullet templates, and marketing buzzwords
+- Do not use LaTeX math (`$...$`) in posts; KaTeX/MathJax is not loaded, so use Unicode characters (e.g., `→`) or plain text
+- Avoid inline markdown links inside `h2`/`h3` headings so the auto-generated TOC sidebar renders cleanly
 - Use `var()` for spacing, colors, shadows, border-radius throughout CSS
 - JS uses `var` declarations and `.forEach` style (ES5-compatible, no arrow functions)

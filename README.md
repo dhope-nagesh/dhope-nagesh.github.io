@@ -18,11 +18,12 @@ Personal engineering portfolio, technical blog, and YouTube tutorial hub built w
 
 | Date | Title | Tags |
 |------|-------|------|
-| May 2026 | MCP for PostgreSQL: AI-Powered Database Management with pg-airman-mcp | PostgreSQL, AI, MCP, Performance |
+| Dec 2026 | CloudNativePG Distributed Topology: Multi-Region DR, Controlled Switchover, and Unplanned Failover | Kubernetes, PostgreSQL |
+| May 2026 | MCP for PostgreSQL: Query Analysis and Index Tuning with pg-airman-mcp | PostgreSQL, AI, MCP, Performance |
 | Apr 2026 | Idempotency Design Pattern: Building Reliable Distributed Systems | Microservices, Go, Design Pattern |
 | Apr 2026 | RAG Without Embeddings: Using Graph Databases for Better Retrieval | AI, Python, Performance |
-| Mar 2026 | Building an MCP Server for a Todo App with FastAPI and LangChain | AI, Python, MCP |
 | Mar 2026 | Building RAG Pipelines Visually with LangFlow | AI, LangFlow |
+| Mar 2026 | Building an MCP Server for a Todo App with FastAPI and LangChain | AI, Python, MCP |
 | Mar 2026 | How to Add Prometheus Metrics for gRPC Services | Go, Observability |
 | Feb 2026 | PostgreSQL EXPLAIN and ANALYZE: A Practical Guide to Query Plans | PostgreSQL, Performance |
 | Feb 2026 | Building Custom Kubernetes Operators with Kubebuilder | Kubernetes, Go |
