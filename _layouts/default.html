@@ -8,19 +8,12 @@
     <meta name="author" content="Nagesh Dhope">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="{{ page.url | absolute_url }}">
-    {% assign og_image_path = page.og_image | default: '/assets/og-default.jpg' %}
-    {% assign og_image_url = og_image_path | absolute_url %}
     <!-- Open Graph -->
     <meta property="og:title" content="{% if page.full_title %}{{ page.full_title }}{% elsif page.title %}{{ page.title }} | Nagesh Dhope{% else %}Nagesh Dhope{% endif %}">
     <meta property="og:description" content="{{ page.og_description | default: page.description | default: page.excerpt | default: site.description | strip_html | truncatewords: 30 }}">
     <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
     <meta property="og:url" content="{{ page.url | absolute_url }}">
-    <meta property="og:image" content="{{ og_image_url }}">
-    <meta property="og:image:secure_url" content="{{ og_image_url }}">
-    <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:image:width" content="{{ page.og_image_width | default: 1200 }}">
-    <meta property="og:image:height" content="{{ page.og_image_height | default: 630 }}">
-    <meta property="og:image:alt" content="{{ page.title | default: 'Nagesh Dhope' | escape }}">
+    <meta property="og:image" content="{{ '/assets/photo.jpeg' | absolute_url }}">
     <meta property="og:site_name" content="Nagesh Dhope">
     {% if page.layout == 'post' %}
     <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
@@ -30,7 +23,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{% if page.full_title %}{{ page.full_title }}{% elsif page.title %}{{ page.title }} | Nagesh Dhope{% else %}Nagesh Dhope{% endif %}">
     <meta name="twitter:description" content="{{ page.og_description | default: page.description | default: page.excerpt | default: site.description | strip_html | truncatewords: 30 }}">
-    <meta name="twitter:image" content="{{ og_image_url }}">
+    <meta name="twitter:image" content="{{ '/assets/photo.jpeg' | absolute_url }}">
     <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}">
     <link rel="alternate" type="application/rss+xml" title="Nagesh Dhope's Blog" href="{{ '/feed.xml' | absolute_url }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -78,7 +71,7 @@
         "@type": "BlogPosting",
         "headline": "{{ page.title | escape }}",
         "description": "{{ page.excerpt | strip_html | truncatewords: 30 | escape }}",
-        "image": "{{ og_image_url }}",
+        "image": "{{ '/assets/photo.jpeg' | absolute_url }}",
         "datePublished": "{{ page.date | date_to_xmlschema }}",
         "dateModified": "{{ page.date | date_to_xmlschema }}",
         "url": "{{ page.url | absolute_url }}",
