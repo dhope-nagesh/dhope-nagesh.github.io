@@ -132,12 +132,18 @@
 
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2026 Nagesh Dhope. All rights reserved.</p>
+            <p>&copy; <span id="copyrightYear">2026</span> Nagesh Dhope. All rights reserved.</p>
         </div>
     </footer>
 
     <script src="{{ '/assets/js/script.js?v=2.9' | relative_url }}"></script>
     <script>
+        // Dynamic copyright year
+        var yearEl = document.getElementById('copyrightYear');
+        if (yearEl) {
+            yearEl.textContent = new Date().getFullYear();
+        }
+
         // Reading progress indicator
         const progressBar = document.getElementById('readingProgressBar');
         if (progressBar) {
