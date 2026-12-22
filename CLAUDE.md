@@ -51,7 +51,7 @@ Push to `main` — GitHub Actions builds and deploys automatically.
 - No build tools, bundlers, or JS frameworks — keep it vanilla
 - CSS variables for all theme colors — never hardcode colors
 - Theme variables are in `:root` (light) and `[data-theme="dark"]` (dark) at top of `assets/css/styles.css`
-- Blog post tags should use existing tags when possible: `Go`, `Kubernetes`, `AI`, `Python`, `LangChain`, `LangFlow`, `PostgreSQL`, `Performance`, `Observability`, `Microservices`, `MCP`, `Design Pattern`
+- Blog post tags should use existing tags when possible: `Go`, `Kubernetes`, `AI`, `Python`, `LangChain`, `LangFlow`, `PostgreSQL`, `Performance`, `Observability`, `Microservices`, `MCP`, `Design Pattern`, `Security`, `TLS`
 - Keep blog prose direct and engineering-focused — avoid formulaic openings/conclusions, repeated `- **Label** — description` bullet templates, and marketing buzzwords
 - Do not use LaTeX math (`$...$`) in posts; KaTeX/MathJax is not loaded, so use Unicode characters (e.g., `→`) or plain text
 - Avoid inline markdown links inside `h2`/`h3` headings so the auto-generated TOC sidebar renders cleanly

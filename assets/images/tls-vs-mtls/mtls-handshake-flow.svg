@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="540" viewBox="0 0 880 540" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#818cf8"/>
+    </marker>
+    <marker id="arrowEmerald" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#34d399"/>
+    </marker>
+    <marker id="arrowRose" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#fb7185"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="880" height="540" rx="12" fill="#0f172a"/>
+
+  <!-- Title -->
+  <text x="440" y="34" text-anchor="middle" fill="#f8fafc" font-family="Arial, sans-serif" font-size="18" font-weight="bold">Mutual TLS (mTLS) — Bidirectional Authentication Handshake</text>
+  <text x="440" y="54" text-anchor="middle" fill="#94a3b8" font-family="Arial, sans-serif" font-size="12">Both client and server present certificates signed by trusted CAs and prove private-key possession</text>
+
+  <!-- Lifelines -->
+  <rect x="80" y="76" width="180" height="44" rx="8" fill="#312e81" stroke="#6366f1" stroke-width="2"/>
+  <text x="170" y="103" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Client Service / Replica</text>
+  <line x1="170" y1="120" x2="170" y2="480" stroke="#334155" stroke-width="2" stroke-dasharray="6,6"/>
+
+  <rect x="620" y="76" width="180" height="44" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="2"/>
+  <text x="710" y="103" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Server Service / Primary</text>
+  <line x1="710" y1="120" x2="710" y2="480" stroke="#334155" stroke-width="2" stroke-dasharray="6,6"/>
+
+  <!-- Step 1: ClientHello -->
+  <line x1="174" y1="152" x2="702" y2="152" stroke="#818cf8" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <text x="440" y="142" text-anchor="middle" fill="#c7d2fe" font-family="monospace" font-size="12" font-weight="bold">1. ClientHello (TLS 1.3, cipher suites, key_share)</text>
+
+  <!-- Step 2: ServerHello + Cert + CertificateRequest + Finished -->
+  <line x1="706" y1="200" x2="178" y2="200" stroke="#34d399" stroke-width="2.2" marker-end="url(#arrowEmerald)"/>
+  <text x="440" y="189" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="12" font-weight="bold">2. ServerHello + Server Cert + CertificateRequest + CertVerify + Finished</text>
+
+  <!-- Step 3: Client verifies server -->
+  <rect x="44" y="224" width="252" height="64" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="170" y="245" text-anchor="middle" fill="#fbbf24" font-family="Arial, sans-serif" font-size="12" font-weight="bold">3. Client Verifies Server</text>
+  <text x="170" y="263" text-anchor="middle" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">Validates server cert chain + SAN</text>
+  <text x="170" y="279" text-anchor="middle" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">Signs handshake with Client Key</text>
+
+  <!-- Step 4: Client Cert + CertificateVerify + Finished -->
+  <line x1="174" y1="322" x2="702" y2="322" stroke="#fb7185" stroke-width="2.2" marker-end="url(#arrowRose)"/>
+  <text x="440" y="311" text-anchor="middle" fill="#fda4af" font-family="monospace" font-size="12" font-weight="bold">4. Client Certificate + CertificateVerify + Finished</text>
+
+  <!-- Step 5: Server verifies client -->
+  <rect x="584" y="346" width="252" height="64" rx="8" fill="#1e293b" stroke="#fb7185" stroke-width="1.5"/>
+  <text x="710" y="367" text-anchor="middle" fill="#fda4af" font-family="Arial, sans-serif" font-size="12" font-weight="bold">5. Server Verifies Client</text>
+  <text x="710" y="385" text-anchor="middle" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">Validates client cert against Client CA</text>
+  <text x="710" y="401" text-anchor="middle" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">Checks CN/SAN identity + CertVerify</text>
+
+  <!-- Step 6: Mutual Encrypted Channel -->
+  <rect x="170" y="438" width="540" height="38" rx="19" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+  <text x="440" y="462" text-anchor="middle" fill="#a7f3d0" font-family="Arial, sans-serif" font-size="12" font-weight="bold">6. Encrypted Channel (Both endpoints cryptographically verified)</text>
+
+  <!-- Bottom note -->
+  <text x="440" y="514" text-anchor="middle" fill="#94a3b8" font-family="Arial, sans-serif" font-size="11">If the client lacks a valid certificate or private key, the server aborts the TLS handshake before application data flows.</text>
+</svg>

@@ -18,6 +18,7 @@ Personal engineering portfolio, technical blog, and YouTube tutorial hub built w
 
 | Date | Title | Tags |
 |------|-------|------|
+| Dec 2026 | TLS and mTLS Explained: How They Work and When to Use Each | Security, TLS, Microservices, Go |
 | Dec 2026 | CloudNativePG Distributed Topology: Multi-Region DR, Controlled Switchover, and Unplanned Failover | Kubernetes, PostgreSQL |
 | May 2026 | MCP for PostgreSQL: Query Analysis and Index Tuning with pg-airman-mcp | PostgreSQL, AI, MCP, Performance |
 | Apr 2026 | Idempotency Design Pattern: Building Reliable Distributed Systems | Microservices, Go, Design Pattern |

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="470" viewBox="0 0 880 470" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#818cf8"/>
+    </marker>
+    <marker id="arrowEmerald" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#34d399"/>
+    </marker>
+    <marker id="arrowAmber" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="880" height="470" rx="12" fill="#0f172a"/>
+
+  <!-- Title -->
+  <text x="440" y="34" text-anchor="middle" fill="#f8fafc" font-family="Arial, sans-serif" font-size="18" font-weight="bold">Standard TLS (One-Way Authentication) — TLS 1.3 Handshake</text>
+  <text x="440" y="54" text-anchor="middle" fill="#94a3b8" font-family="Arial, sans-serif" font-size="12">Client verifies the server's identity; server does not verify a client certificate</text>
+
+  <!-- Lifelines -->
+  <rect x="80" y="76" width="180" height="44" rx="8" fill="#312e81" stroke="#6366f1" stroke-width="2"/>
+  <text x="170" y="103" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Client (Browser / App)</text>
+  <line x1="170" y1="120" x2="170" y2="412" stroke="#334155" stroke-width="2" stroke-dasharray="6,6"/>
+
+  <rect x="620" y="76" width="180" height="44" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="2"/>
+  <text x="710" y="103" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Server (api.example.com)</text>
+  <line x1="710" y1="120" x2="710" y2="412" stroke="#334155" stroke-width="2" stroke-dasharray="6,6"/>
+
+  <!-- Step 1: ClientHello -->
+  <line x1="174" y1="154" x2="702" y2="154" stroke="#818cf8" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <text x="440" y="144" text-anchor="middle" fill="#c7d2fe" font-family="monospace" font-size="12" font-weight="bold">1. ClientHello (TLS 1.3, cipher suites, key_share)</text>
+
+  <!-- Step 2: ServerHello + Cert + CertVerify + Finished -->
+  <line x1="706" y1="206" x2="178" y2="206" stroke="#34d399" stroke-width="2.2" marker-end="url(#arrowEmerald)"/>
+  <text x="440" y="196" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="12" font-weight="bold">2. ServerHello + Server Certificate + CertificateVerify + Finished</text>
+
+  <!-- Step 3: Client verification box -->
+  <rect x="44" y="232" width="252" height="72" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="170" y="253" text-anchor="middle" fill="#fbbf24" font-family="Arial, sans-serif" font-size="12" font-weight="bold">3. Client Verifies Server</text>
+  <text x="170" y="271" text-anchor="middle" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">Checks CA chain in system Trust Store</text>
+  <text x="170" y="288" text-anchor="middle" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">Matches SAN hostname + signature</text>
+
+  <!-- Step 4: Client Finished -->
+  <line x1="174" y1="334" x2="702" y2="334" stroke="#818cf8" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <text x="440" y="324" text-anchor="middle" fill="#c7d2fe" font-family="monospace" font-size="12" font-weight="bold">4. Finished (derived session keys ready)</text>
+
+  <!-- Encrypted Application Data -->
+  <rect x="196" y="362" width="488" height="38" rx="19" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+  <text x="440" y="386" text-anchor="middle" fill="#a7f3d0" font-family="Arial, sans-serif" font-size="12" font-weight="bold">5. Encrypted Application Data (Server authenticated; Client anonymous at TLS layer)</text>
+
+  <!-- Bottom note -->
+  <text x="440" y="444" text-anchor="middle" fill="#94a3b8" font-family="Arial, sans-serif" font-size="11">Client authentication (if needed) happens at the application layer using cookies, JWTs, or API keys.</text>
+</svg>
